@@ -13,6 +13,7 @@ async function loadAndDraw() {
         }
     } catch (error) {
         console.error("Fehler:", error);
+        drawChart([]); // Leeres Diagramm anzeigen bei fehler
     }
 }
 

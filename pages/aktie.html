@@ -5,9 +5,36 @@
   <title>Aktie</title>
   <script src="../js/aktie.js" defer></script>
   <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <link rel="stylesheet" href="../css/aktie.css">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
 </head>
 <body>
-    <div id="stockChart" style="max-width:700px; height:400px"></div>
+    <main>
+
+      <div class="infos">
+        <div class="info-card" id="peak">
+            <p>Höhestand</p>
+            <h4>≈ 90 CHF</h4>
+            <p>Frühling 2007</p>
+        </div>
+        <div class="info-card" id="last">
+            <p>Letzter Kurs</p>
+            <h4>≈ 0.80 CHF</h4>
+            <p>Juni 2023, vor der Dekotierung</p>
+        </div>
+        <div class="info-card" id="loss">
+            <p>Wertverlust</p>
+            <h4 style="color:rgb(175, 8, 8)">-99%</h4>
+            <p>Vom Höhestand zum Ende</p>
+        </div>
+        <div class="info-card" id="buyout">
+            <p>Übernahme UBS</p>
+            <h4>3 Mrd. CHF</h4>
+            <p>bezahlt in UBS aktien</p>
+        </div>
+      </div>
+      <div id="stockChart" style="max-width:700px; height:400px"></div>
+    </main>
+    
 </body>
 </html>

@@ -1,0 +1,23 @@
+.infos {
+    display: flex;
+    justify-content: space-around;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.info-card {
+    background-color: #f5f5f5;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 20px;
+    color: grey
+}
+
+.info-card h4 {
+    color: rgb(2, 2, 39);
+
+}
+
