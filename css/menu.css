@@ -1,0 +1,119 @@
+/* =========================================================
+   menu.css – Aussehen von Header + Hamburger-Menü
+   Wird automatisch von js/menu.js geladen.
+   ========================================================= */
+
+/* ===== Grundeinstellungen (für die ganze Website) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  background-color: white;
+  color: black;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+a         { color: black; }
+a:visited { color: black; }
+a:hover   { color: #6F86FF; }
+
+/* Links im dunklen Hamburger-Menü bleiben weiss */
+.off-screen-menu a,
+.off-screen-menu a:visited { color: white; }
+.off-screen-menu a:hover   { color: #6F86FF; }
+
+/* ===== Kopfzeile ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.logo {
+  height: 40px;           /* Grösse des Logos */
+  display: block;
+}
+
+.site-header nav {
+  margin-left: auto;      /* Hamburger nach rechts schieben */
+}
+
+/* ===== Off-Screen-Menü (gleitet von rechts herein) ===== */
+.off-screen-menu {
+  background-color: rgb(34, 37, 49);
+  height: 100vh;
+  width: 100%;
+  max-width: 450px;
+  position: fixed;
+  top: 0;
+  right: -450px;          /* versteckt rechts ausserhalb */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 2.2rem;
+  transition: 0.3s ease;
+  z-index: 10;
+}
+
+.off-screen-menu.active {
+  right: 0;               /* sichtbar */
+}
+
+.off-screen-menu li {
+  margin: 0.6rem 0;
+}
+
+.off-screen-menu a.aktiv {
+  color: #6F86FF;         /* aktuelle Seite hervorheben */
+}
+
+/* ===== Hamburger-Icon ===== */
+.ham-menu {
+  height: 50px;
+  width: 40px;
+  position: relative;
+  cursor: pointer;
+  z-index: 20;            /* bleibt über dem Menü klickbar */
+}
+
+.ham-menu span {
+  height: 5px;
+  width: 100%;
+  background-color: #6F86FF;
+  border-radius: 25px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.3s ease;
+}
+
+.ham-menu span:nth-child(1) { top: 25%; }
+.ham-menu span:nth-child(3) { top: 75%; }
+
+/* Animation: aus den drei Strichen wird ein X */
+.ham-menu.active span { background-color: white; }
+
+.ham-menu.active span:nth-child(1) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.ham-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+.ham-menu.active span:nth-child(3) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
