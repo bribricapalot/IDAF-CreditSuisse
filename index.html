@@ -3,34 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geschichte der CS</title>
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="icon" type="image/x-icon" href="./favicon.ico">
-
-  <script src="js/menu.js" defer></script>
-  <script type="module" src="js/main.js"></script>
+  <title>Startseite</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <script src="./js/main.js" defer></script>
 </head>
+
 <body>
+  <div class="layout" id="layout">
 
-<main>
-  <div class="intro">
-    <div class="introBild">
-    <h1>Aufstieg und Fall der Credit Suisse</h1>
-    <p>test</p>
-    <p>Von der Gründung 1856 bis zur Übernahme durch die UBS 2023: die Geschichte einer der wichtigsten Banken der Schweiz.</p>
-    </div>
+    <main>
+      <!-- Logo Header-->
+      <header>
+        <a href="index.html" class="logo"><img src="./img/logo.png" alt="Credit Suisse Logo"></a>
+        <button class="burger mobile-burger" id="mobileBurger"><span></span><span></span><span></span></button>
+      </header>
+
+      <!-- Titelbild -->
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Aufstieg und Fall der Credit Suisse</h1>
+          <p>Von der Gründung 1856 bis zur Übernahme durch die <span class="term-word" tabindex="0">UBS</span> 2023:
+            die Geschichte einer der wichtigsten Banken der Schweiz.</p>
+        </div>
+        <span class="image-source">Bild: Hauptsitz der Kreditanstalt am <span class="term-word"
+            tabindex="0">Paradeplatz</span>, um 1880</span>
+      </section>
+
+      <p class="introduction">Die Credit Suisse war über 160 Jahre lang eine der grössten Banken der Schweiz. Sie half
+        mit, die Eisenbahn zu bauen, und wurde zu einer Weltbank. 2023 brach sie innerhalb weniger Tage zusammen. Doch
+        wie konnte es so weit kommen?</p>
+
+      <!-- Drei Phasen -->
+      <h2 class="title">Die drei Phasen der Credit Suisse</h2>
+      <div class="phases">
+        <div class="phase">
+          <img src="./img/plakat-bern.jpg" alt="Altes Plakat der SKA Bern" style="object-position: center 35%">
+          <p class="tag">Aufstieg · 1856–2006</p>
+          <h3>Bank der Industrialisierung</h3>
+          <p>Gegründet, um Eisenbahnen zu finanzieren, wächst die <span class="term-word" tabindex="0">SKA</span> zur
+            globalen <span class="term-word" tabindex="0">Grossbank</span> mit starkem <span class="term-word"
+              tabindex="0">Investmentbanking</span>.</p>
+        </div>
+        <div class="phase">
+          <img src="./img/tor-logo.jpg" alt="Credit-Suisse-Logo in einem Torbogen">
+          <p class="tag">Wendepunkt · 2007–2008</p>
+          <h3>Gipfel und Finanzkrise</h3>
+          <p>Rekordgewinne und ein Aktienkurs von rund 96 Franken – dann erschüttert die <span class="term-word"
+              tabindex="0">Finanzkrise</span> die Bankenwelt.</p>
+        </div>
+        <div class="phase">
+          <img src="./img/ubs-symbolbild.jpg" alt="Symbolbild: UBS-Eingang mit Schweizer Fahne">
+          <p class="tag">Kollaps · 2009–2023</p>
+          <h3>Skandale und Vertrauensverlust</h3>
+          <p>Geldstrafen, Fehlentscheide und Milliardenverluste zerstören das Vertrauen. Im März 2023 übernimmt die UBS.
+          </p>
+        </div>
+      </div>
+
+      <!-- Zeitstrahl (die Punkte macht script.js) -->
+      <h2 class="title">Zeitstrahl</h2>
+      <section class="timeline-box">
+        <div class="timeline">
+          <div class="timeline-line"></div>
+          <div class="timeline-points" id="points"></div>
+        </div>
+        <div class="event">
+          <figure>
+            <img id="image" src="" alt="">
+            <figcaption id="imageCaption"></figcaption>
+          </figure>
+          <div>
+            <p class="tag" id="year"></p>
+            <h3 id="eventTitle"></h3>
+            <p id="eventText"></p>
+            <a href="#" class="more" id="eventLink">Mehr erfahren</a>
+            <div class="controls">
+              <button class="button" id="previous">‹ Zurück</button>
+              <button class="button" id="next">Weiter ›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Karten zu den Unterseiten -->
+      <h2 class="title">Mehr entdecken</h2>
+      <div class="cards">
+        <a class="card" href="./pages/gruendung.html"><img src="./img/escher.jpg" alt="Alfred Escher"
+            style="object-position: center 25%">
+          <div>
+            <h3>Gründung</h3>
+            <p>Alfred Escher und die Eisenbahn</p>
+          </div>
+        </a>
+        <a class="card" href="./pages/aufstieg.html"><img src="./img/fassade-logo.jpg" alt="Schriftzug der Credit Suisse">
+          <div>
+            <h3>Aufstieg</h3>
+            <p>Von der Schweizer Bank zur Weltbank</p>
+          </div>
+        </a>
+        <a class="card" href="./pages/skandale.html"><img src="./img/merkur-logo.jpg" alt="CS-Logo am Hauptsitz">
+          <div>
+            <h3>Skandale</h3>
+            <p>Chiasso, Steuerstreit, Archegos</p>
+          </div>
+        </a>
+        <a class="card" href="./pages/untergang.html"><img src="./img/ubs-eingang.jpg"
+            alt="Ehemaliger CS-Eingang mit UBS-Logo" style="object-position: center 25%">
+          <div>
+            <h3>Untergang</h3>
+            <p>Das Wochenende im März 2023</p>
+          </div>
+        </a>
+      </div>
+
+      <footer>
+        <span>© 2026 Alan Obrecht, Telmo Starmans, Brian Cai | Facharbeit PrWR | </span>
+        <a href="index.html">Startseite</a>
+        <a href="./pages/quellen.html">Quellen</a>
+        <a href="./pages/impressum.html">Impressum</a>
+        <a href="./pages/datenschutz.html">Datenschutz</a>
+      </footer>
+    </main>
+
+    <!-- hamm Menue -->
+    <aside class="side-bar">
+      <button class="burger" id="burger"> <span></span><span></span><span></span>  </button>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="current">Startseite</a></li>
+          <li><a href="./pages/gruendung.html">Gründung</a></li>
+          <li><a href="./pages/aufstieg.html">Aufstieg</a></li>
+          <li><a href="./pages/skandale.html">Skandale</a></li>
+          <li><a href="./pages/untergang.html">Untergang</a></li>
+          <li><a href="./pages/aktie.html">Die Aktie</a></li>
+          <li class="nav-spacer"></li>
+          <li><a href="./pages/quellen.html">Quellen</a></li>
+          <li><a href="./pages/impressum.html">Impressum</a></li>
+          <li><a href="./pages/datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </nav>
+      <img class="sail" src="./img/segel.png" alt="">
+    </aside>
+
   </div>
-
-  <div class="phasen">
-    <h2>Drei Phasen einer Bank</h2><hr><br>
-    <section id="card-container" class="card-grid"></section>
-  </div>
-</main>
-
-
-
-
-<footer>
-</footer>
+  <div class="popup" id="popup" hidden></div>
+  
 </body>
 </html>
