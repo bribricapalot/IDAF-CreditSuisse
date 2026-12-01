@@ -1,0 +1,202 @@
+/* Unterseiten (Gründung, Aufstieg, Skandale) – Design aus index11111.html
+   Das Hamburger-Menü kommt aus menu.css; "html body" und "main a" sorgen dafür,
+   dass Schrift und Linkfarben der Vorlage trotzdem gelten. */
+:root {
+  --blau: #0b2f5b;
+  --blau-hell: #e9eef5;
+  --text: #1f2a37;
+  --grau: #5b6675;
+  --linie: #d5dce6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--blau);
+  font-weight: normal;
+}
+
+main a,
+main a:visited,
+main a:hover {
+  color: var(--blau);
+}
+
+main a {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inhaltsbereich */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 40px 32px;
+}
+
+/* Inhalt */
+.seitenkopf {
+  border-bottom: 1px solid var(--linie);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.seitenkopf .thema {
+  color: var(--grau);
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.seitenkopf h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.inhalt {
+  max-width: 780px;
+}
+
+.inhalt h2 {
+  font-size: 1.5rem;
+  margin: 28px 0 8px;
+}
+
+.inhalt p {
+  margin-bottom: 14px;
+}
+
+.bild-rechts {
+  float: right;
+  width: 260px;
+  margin: 4px 0 14px 24px;
+}
+
+.bild-rechts img {
+  border-radius: 3px;
+}
+
+.bild {
+  margin: 18px 0;
+}
+
+figcaption {
+  font-size: .75rem;
+  color: var(--grau);
+  margin-top: 4px;
+}
+
+.clear {
+  clear: both;
+}
+
+.zurueck {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.zurueck::before {
+  content: "‹ ";
+}
+
+/* Wichtigster Satz hervorheben */
+.kern {
+  transition: background-color .6s, box-shadow .6s;
+  border-radius: 3px;
+}
+
+.hervorgehoben {
+  background-color: #fff0a6;
+  box-shadow: 0 0 0 3px #fff0a6;
+  animation: aufleuchten 1.2s ease 2;
+}
+
+@keyframes aufleuchten {
+  50% {
+    background-color: #ffe066;
+    box-shadow: 0 0 0 5px #ffe066;
+  }
+}
+
+/* Begriffe mit Erklärung */
+.begriff-wort {
+  border-bottom: 1px dotted var(--blau);
+  color: var(--blau);
+  cursor: help;
+}
+
+.begriff-wort:hover, .begriff-wort:focus {
+  background: var(--blau-hell);
+  outline: none;
+}
+
+.begriff-popup {
+  position: absolute;
+  z-index: 50;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  padding: 14px 16px;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.begriff-popup strong {
+  display: block;
+  color: var(--blau);
+  margin-bottom: 4px;
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linie);
+  font-size: .85rem;
+  color: var(--grau);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+main footer a,
+main footer a:visited,
+main footer a:hover {
+  color: var(--grau);
+}
+
+/* Tablet und Handy */
+@media (max-width: 900px) {
+  main {
+    padding: 16px 16px 24px;
+  }
+
+  .bild-rechts {
+    float: none;
+    width: 100%;
+    margin: 0 0 14px;
+  }
+}
