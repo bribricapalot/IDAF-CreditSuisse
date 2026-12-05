@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Variabeln für farben*/ 
 :root {
   --blue: #0b2f5b;
@@ -35,30 +36,10 @@ img {
   display: block;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 15%;
-  min-height: 100vh;
-}
-
-.layout.nav-closed {
-  grid-template-columns: 1fr 75px;
-}
-
 main {
-  padding: 30px 40px 30px;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.logo img {
-  height: 45px;
-
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 40px 30px;
 }
 
 /* Titelbild */
@@ -312,7 +293,7 @@ header {
 }
 
 .more::after {
-  content: " ›";
+  content: " \203A";  /* › */
 }
 
 .controls {
@@ -417,74 +398,6 @@ header {
   margin-bottom: 4px;
 }
 
-/* Side Bar (nav) */
-.side-bar {
-  background: var(--blue);
-  padding: 24px 18px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-}
-
-.burger {
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 6px;
-  margin-bottom: 28px;
-}
-
-.burger span {
-  width: 28px;
-  height: 3px;
-  background: white;
-  border-radius: 2px;
-}
-
-nav ul {
-  list-style: none;
-}
-
-nav a {
-  display: block;
-  padding: 10px 12px;
-  color: white;
-  text-decoration: none;
-  border-radius: 3px;
-}
-
-nav a:hover {
-  background: rgba(255, 255, 255, .12);
-}
-
-nav a.current {
-  background: white;
-  color: var(--blue);
-  font-weight: 600;
-}
-
-.nav-spacer {
-  border-top: 1px solid rgba(255, 255, 255, .25);
-  margin: 12px 0;
-}
-
-.sail {
-  width: 70px;
-  margin: 30px auto 0;
-  opacity: .9;
-}
-
-.nav-closed nav, .nav-closed .sail {
-  display: none;
-}
-
-.mobile-burger {
-  display: none;
-}
-
 footer {
   margin-top: 48px;
   padding-top: 16px;
@@ -530,42 +443,8 @@ footer a {
 /* Even Smaller screens (Smartphones) */
 @media (max-width: 900px) {
 
-  .layout,
-  .layout.nav-closed {
-    grid-template-columns: 1fr;
-  }
-
   main {
     padding: 16px 16px 24px;
-  }
-
-  .logo img {
-    height: 32px;
-  }
-
-  .mobile-burger {
-    display: flex;
-    background: var(--blue);
-    border-radius: 3px;
-    margin: 0;
-  }
-
-  .side-bar {
-    position: fixed;
-    right: 0;
-    width: 250px;
-    z-index: 20;
-    transform: translateX(100%);
-    transition: transform .3s;
-  }
-
-  .nav-open .side-bar {
-    transform: translateX(0);
-    box-shadow: -4px 0 20px rgba(0, 0, 0, .25);
-  }
-
-  .nav-closed nav, .nav-closed .sail {
-    display: block;
   }
 
   .hero {

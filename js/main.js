@@ -1,13 +1,3 @@
-const layout = document.getElementById("layout");
-
-document.getElementById("burger").addEventListener("click", () => {
-  if (window.innerWidth <= 900) layout.classList.remove("nav-open"); // Handy: Menü schliessen
-  else layout.classList.toggle("nav-closed");                        // Computer: Menü schmal machen
-});
-document.getElementById("mobileBurger").addEventListener("click", () => {
-  layout.classList.add("nav-open");
-});
-
 /* Timeline (Maybe später mit datenbank machen wenn zeit) */
 const events = [
   {

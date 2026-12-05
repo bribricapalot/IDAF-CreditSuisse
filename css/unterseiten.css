@@ -1,6 +1,8 @@
-/* Unterseiten (Gründung, Aufstieg, Skandale) – Design aus index11111.html
-   Das Hamburger-Menü kommt aus menu.css; "html body" und "main a" sorgen dafür,
-   dass Schrift und Linkfarben der Vorlage trotzdem gelten. */
+@charset "UTF-8";
+/* Unterseiten – Design aus index11111.html
+   Wird verwendet von: Gründung, Aufstieg, Skandale, Untergang,
+   Quellen, Impressum und Datenschutz (nicht Startseite und Aktie).
+   Das Hamburger-Menü hat sein eigenes CSS (menu.css, lädt menu.js). */
 :root {
   --blau: #0b2f5b;
   --blau-hell: #e9eef5;
@@ -81,8 +83,26 @@ main {
   margin: 28px 0 8px;
 }
 
-.inhalt p {
+.inhalt p,
+.inhalt ul {
   margin-bottom: 14px;
+}
+
+.inhalt ul {
+  padding-left: 22px;
+}
+
+.inhalt h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--blau);
+  font-weight: normal;
+  font-size: 1.15rem;
+  margin: 18px 0 6px;
+}
+
+/* Pfeil hinter Links auf andere Websites */
+.extern::after {
+  content: " \2197";  /* ↗ */
 }
 
 .bild-rechts {
@@ -117,7 +137,7 @@ figcaption {
 }
 
 .zurueck::before {
-  content: "‹ ";
+  content: "\2039  ";  /* ‹ */
 }
 
 /* Wichtigster Satz hervorheben */

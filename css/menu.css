@@ -1,32 +1,15 @@
+@charset "UTF-8";
 /* =========================================================
    menu.css – Aussehen von Header + Hamburger-Menü
    Wird automatisch von js/menu.js geladen.
+   Alle Regeln gelten nur innerhalb von .site-header,
+   damit das Menü das Design der einzelnen Seiten nicht verändert.
    ========================================================= */
 
-/* ===== Grundeinstellungen (für die ganze Website) ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  list-style: none;
-  text-decoration: none;
-}
-
 body {
+  margin: 0;
   background-color: white;
-  color: black;
-  font-family: sans-serif;
-  line-height: 1.6;
 }
-
-a         { color: black; }
-a:visited { color: black; }
-a:hover   { color: #6F86FF; }
-
-/* Links im dunklen Hamburger-Menü bleiben weiss */
-.off-screen-menu a,
-.off-screen-menu a:visited { color: white; }
-.off-screen-menu a:hover   { color: #6F86FF; }
 
 /* ===== Kopfzeile ===== */
 .site-header {
@@ -34,12 +17,14 @@ a:hover   { color: #6F86FF; }
   align-items: center;
   padding: 0.5rem 1rem;
   background-color: white;
+  border-bottom: 1px solid #d5dce6;
   position: sticky;
   top: 0;
   z-index: 30;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.logo {
+.site-header .site-logo {
   height: 40px;           /* Grösse des Logos */
   display: block;
 }
@@ -49,38 +34,74 @@ a:hover   { color: #6F86FF; }
 }
 
 /* ===== Off-Screen-Menü (gleitet von rechts herein) ===== */
-.off-screen-menu {
+.site-header .off-screen-menu {
   background-color: rgb(34, 37, 49);
-  height: 100vh;
   width: 100%;
   max-width: 450px;
   position: fixed;
   top: 0;
+  bottom: 0;              /* oben und unten festmachen = immer ganze Bildschirmhöhe */
+  line-height: 1.4;
   right: -450px;          /* versteckt rechts ausserhalb */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  overflow-y: auto;       /* kleines Handy: Menü scrollbar statt abgeschnitten */
+  box-sizing: border-box;
+  padding: 70px 0 20px;   /* Platz für das X oben */
   text-align: center;
   font-size: 2.2rem;
-  transition: 0.3s ease;
+  transition: right 0.3s ease, box-shadow 0.3s ease;
   z-index: 10;
 }
 
-.off-screen-menu.active {
+.site-header .off-screen-menu.active {
   right: 0;               /* sichtbar */
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.25);
 }
 
-.off-screen-menu li {
+.site-header .off-screen-menu ul {
+  list-style: none;
+  margin: auto 0;         /* mittig, solange genug Platz ist */
+  padding: 0;
+}
+
+.site-header .off-screen-menu li {
   margin: 0.6rem 0;
 }
 
-.off-screen-menu a.aktiv {
+.site-header .off-screen-menu li.trenner {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 1rem 2rem;
+}
+
+.site-header .off-screen-menu a,
+.site-header .off-screen-menu a:visited {
+  color: white;
+  text-decoration: none;
+}
+
+.site-header .off-screen-menu a:hover,
+.site-header .off-screen-menu a.aktiv {
   color: #6F86FF;         /* aktuelle Seite hervorheben */
 }
 
+/* Niedrige Bildschirme (z. B. iPhone SE): etwas kleiner, damit alles Platz hat */
+@media (max-height: 760px) {
+  .site-header .off-screen-menu {
+    font-size: 1.6rem;
+    padding-top: 60px;
+  }
+  .site-header .off-screen-menu li {
+    margin: 0.25rem 0;
+  }
+  .site-header .off-screen-menu li.trenner {
+    margin: 0.6rem 2rem;
+  }
+}
+
 /* ===== Hamburger-Icon ===== */
-.ham-menu {
+.site-header .ham-menu {
   height: 50px;
   width: 40px;
   position: relative;
@@ -88,7 +109,7 @@ a:hover   { color: #6F86FF; }
   z-index: 20;            /* bleibt über dem Menü klickbar */
 }
 
-.ham-menu span {
+.site-header .ham-menu span {
   height: 5px;
   width: 100%;
   background-color: #6F86FF;
@@ -100,20 +121,20 @@ a:hover   { color: #6F86FF; }
   transition: 0.3s ease;
 }
 
-.ham-menu span:nth-child(1) { top: 25%; }
-.ham-menu span:nth-child(3) { top: 75%; }
+.site-header .ham-menu span:nth-child(1) { top: 25%; }
+.site-header .ham-menu span:nth-child(3) { top: 75%; }
 
 /* Animation: aus den drei Strichen wird ein X */
-.ham-menu.active span { background-color: white; }
+.site-header .ham-menu.active span { background-color: white; }
 
-.ham-menu.active span:nth-child(1) {
+.site-header .ham-menu.active span:nth-child(1) {
   top: 50%;
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.ham-menu.active span:nth-child(2) {
+.site-header .ham-menu.active span:nth-child(2) {
   opacity: 0;
 }
-.ham-menu.active span:nth-child(3) {
+.site-header .ham-menu.active span:nth-child(3) {
   top: 50%;
   transform: translate(-50%, -50%) rotate(-45deg);
 }

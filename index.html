@@ -6,19 +6,13 @@
   <title>Startseite</title>
   <link rel="stylesheet" href="./css/main.css">
   <link rel="icon" href="./favicon.ico">
+  <script src="./js/menu.js" defer></script>
   <script src="./js/main.js" defer></script>
 </head>
 
 <body>
-  <div class="layout" id="layout">
-
+    <!-- Header + Hamburger-Menü kommen aus js/menu.js -->
     <main>
-      <!-- Logo Header-->
-      <header>
-        <a href="index.html" class="logo"><img src="./img/logo.png" alt="Credit Suisse Logo"></a>
-        <button class="burger mobile-burger" id="mobileBurger"><span></span><span></span><span></span></button>
-      </header>
-
       <!-- Titelbild -->
       <section class="hero">
         <div class="hero-text">
@@ -126,27 +120,6 @@
       </footer>
     </main>
 
-    <!-- hamm Menue -->
-    <aside class="side-bar">
-      <button class="burger" id="burger"> <span></span><span></span><span></span>  </button>
-      <nav>
-        <ul>
-          <li><a href="index.html" class="current">Startseite</a></li>
-          <li><a href="./pages/gruendung.html">Gründung</a></li>
-          <li><a href="./pages/aufstieg.html">Aufstieg</a></li>
-          <li><a href="./pages/skandale.html">Skandale</a></li>
-          <li><a href="./pages/untergang.html">Untergang</a></li>
-          <li><a href="./pages/aktie.html">Die Aktie</a></li>
-          <li class="nav-spacer"></li>
-          <li><a href="./pages/quellen.html">Quellen</a></li>
-          <li><a href="./pages/impressum.html">Impressum</a></li>
-          <li><a href="./pages/datenschutz.html">Datenschutz</a></li>
-        </ul>
-      </nav>
-      <img class="sail" src="./img/segel.png" alt="">
-    </aside>
-
-  </div>
   <div class="popup" id="popup" hidden></div>
   
 </body>
