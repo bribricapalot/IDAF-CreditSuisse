@@ -27,7 +27,7 @@ const hauptordner = new URL("../", document.currentScript.src);
 // 3) Das CSS fürs Menü automatisch laden (muss nicht in jede Seite geschrieben werden)
 const menuCss = document.createElement("link");
 menuCss.rel = "stylesheet";
-menuCss.href = new URL("css/menu.css", hauptordner).href;
+menuCss.href = new URL("css/menu.css?v=2", hauptordner).href;
 document.head.appendChild(menuCss);
 
 document.addEventListener("DOMContentLoaded", function () {
