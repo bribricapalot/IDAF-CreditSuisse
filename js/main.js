@@ -103,6 +103,11 @@ function show(i) {
   current = i;
   const e = events[i];
   document.querySelectorAll(".timeline-point").forEach((p, j) => p.classList.toggle("active", j === i));
+
+  // Auf dem Handy ist der Zeitstrahl wischbar: aktiven Punkt in die Mitte schieben
+  const timeline = points.parentElement;
+  const aktiverPunkt = points.children[i];
+  timeline.scrollLeft = aktiverPunkt.offsetLeft - timeline.clientWidth / 2 + aktiverPunkt.offsetWidth / 2;
   document.getElementById("image").src = e.image;
   document.getElementById("image").alt = e.imageCaption;
   document.getElementById("imageCaption").textContent = "Bild: " + e.imageCaption;

@@ -245,6 +245,15 @@ main {
   top: 120px;
 }
 
+/* Hinweis "wischen" – nur auf dem Handy sichtbar (siehe unten) */
+.timeline-hinweis {
+  display: none;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--grey);
+  margin: 0;
+}
+
 /* Ausgewähltes Ereignis */
 .event {
   display: grid;
@@ -473,58 +482,30 @@ footer a {
   }
 }
 
-/*  timeline anpassen  für Smartphones */
+/*  Timeline auf Smartphones: bleibt horizontal wie am PC,
+    ist aber breiter als der Bildschirm -> seitlich wischen */
 @media (max-width: 700px) {
   .timeline {
-    height: auto;
-    margin: 6px 0 0;
-  }
-
-  .timeline-line {
-    top: 12px;
-    bottom: 12px;
-    left: 10px;
-    right: auto;
-    width: 3px;
-    height: auto;
+    margin: 10px 0 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
 
   .timeline-points {
-    flex-direction: column;
-    gap: 6px;
+    width: 880px;          /* 14 Punkte brauchen Platz */
+    padding: 0 30px;       /* Platz für die Beschriftung am Rand */
+    box-sizing: border-box;
   }
 
-  .timeline-point {
-    width: 100%;
-    height: 38px;
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    align-items: center;
+  .timeline-line {
+    left: 30px;
+    right: auto;
+    width: 820px;          /* 880px - 2 x 30px */
   }
 
-  .timeline-circle {
-    position: relative;
-    top: 0;
-    flex: none;
-    width: 22px;
-    height: 22px;
-  }
-
-    .timeline-label, .top .timeline-label, .bottom .timeline-label {
-    position: static;
-    transform: none;
-    width: auto;
-    margin-left: 14px;
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    font-size: .85rem;
-    text-align: left;
-  }
-
-
-  .timeline-label strong {
-    display: inline;
+  .timeline-hinweis {
+    display: block;
   }
 }
