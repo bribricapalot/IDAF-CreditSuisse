@@ -3,40 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aktie</title>
-  <script src="../js/aktie.js" defer></script>
-  <script src="https://www.gstatic.com/charts/loader.js"></script>
-  <link rel="stylesheet" href="../css/aktie.css">
+  <meta name="description" content="Schulprojekt zur Wirtschaftsgeschichte: Aufstieg und Fall der Credit Suisse">
+  <title>Die Aktie – Aufstieg und Fall der Credit Suisse</title>
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <script src="../js/menu.js" defer></script>
+
+  <!-- Hamburger-Menü: menu.js lädt menu.css automatisch und fügt den Header ein -->
+  <script src="../js/menu.js?v=2" defer></script>
+
+  <!-- Seiten-spezifisch -->
+  <link rel="stylesheet" href="../css/aktie.css?v=2">
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <script src="../js/aktie.js?v=2" defer></script>
 </head>
 <body>
-    <main>
+  <main>
+    <div class="seitenkopf">
+      <p class="thema">Aufstieg und Fall der Credit Suisse</p>
+      <h1>Die Aktie: Der tiefe Fall</h1>
+    </div>
 
-      <div class="infos">
-        <div class="info-card" id="peak">
-            <p>Höhestand</p>
-            <h4>≈ 90 CHF</h4>
-            <p>Frühling 2007</p>
+    <p class="intro-text">
+      Die Credit Suisse prägte die Schweizer Wirtschaft über Jahrzehnte.
+      Doch was bleibt von der  Grossbank? Betrachten Sie die historische
+      Entwicklung und berechnen Sie, was aus Ihrem Investment geworden wäre.
+    </p>
+
+    <section class="chart-section">
+      <div id="stockChart" style="width: 100%; height: 500px;"></div>
+    </section>
+
+    <section class="infos">
+      <div class="info-card" id="peak">
+        <p>Höchststand</p>
+        <h4>≈ 90 CHF</h4>
+        <p>Frühling 2007</p>
+      </div>
+      <div class="info-card" id="last">
+        <p>Letzter Kurs</p>
+        <h4>≈ 0.80 CHF</h4>
+        <p>Juni 2023, vor der Dekotierung</p>
+      </div>
+      <div class="info-card" id="loss">
+        <p>Wertverlust</p>
+        <h4 style="color:rgb(175, 8, 8)">-99%</h4>
+        <p>Vom Höchststand zum Ende</p>
+      </div>
+      <div class="info-card" id="buyout">
+        <p>Übernahme UBS</p>
+        <h4>3 Mrd. CHF</h4>
+        <p>bezahlt in UBS-Aktien</p>
+      </div>
+    </section>
+
+    <section class="calculator-section">
+      <h2>Was wäre aus meinem Geld geworden?</h2>
+      <p class="calc-subtitle">Stellen Sie sich vor, Sie hätten CS-Aktien gekauft und bis zur Übernahme durch die UBS behalten.</p>
+
+      <div class="calc-box">
+        <div class="calc-inputs">
+          <div class="input-group">
+            <label for="investAmount">Investierter Betrag (CHF)</label>
+            <input type="number" id="investAmount" value="1000" min="1" step="100">
+          </div>
+          <div class="input-group">
+            <label for="buyDate">Kaufzeitpunkt</label>
+            <select id="buyDate"></select>
+          </div>
         </div>
-        <div class="info-card" id="last">
-            <p>Letzter Kurs</p>
-            <h4>≈ 0.80 CHF</h4>
-            <p>Juni 2023, vor der Dekotierung</p>
-        </div>
-        <div class="info-card" id="loss">
-            <p>Wertverlust</p>
-            <h4 style="color:rgb(175, 8, 8)">-99%</h4>
-            <p>Vom Höhestand zum Ende</p>
-        </div>
-        <div class="info-card" id="buyout">
-            <p>Übernahme UBS</p>
-            <h4>3 Mrd. CHF</h4>
-            <p>bezahlt in UBS aktien</p>
+
+        <div class="calc-result">
+          <h3 id="resultValue">8.70 CHF</h3>
+          <p id="resultText">Du hättest rund 10 Aktien gekauft. Bei der Übernahme waren sie noch ca. 0.80 CHF wert – das sind -99 %.</p>
         </div>
       </div>
-      <div id="stockChart" style="max-width:700px; height:400px"></div>
-    </main>
-    
+    </section>
+
+    <a href="../index.html" class="zurueck">Zurück zur Startseite</a>
+  </main>
+
+  <footer>
+    <span>© 2026 Alan Obrecht, Telmo Starmans, Brian Cai – Facharbeit PrWR</span>
+    <a href="../index.html">Startseite</a><a href="quellen.html">Quellen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+  </footer>
 </body>
 </html>
