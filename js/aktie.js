@@ -2,7 +2,6 @@ google.charts.load('current', { packages: ['corechart'] });
 google.charts.setOnLoadCallback(loadAndDraw);
 
 let fullData = []; // aktienkursdaten
-const END_PRICE = 0.80; // Letzter Kurs – ergibt exakt 8.70 CHF bei 1000 CHF / 92.00 CHF
 
 // --- TESTDATEN (Fallback, falls API nicht erreichbar) ---
 const TEST_DATA = [
@@ -17,7 +16,7 @@ const TEST_DATA = [
     { datum: "2020-03-01", kurs: "8.00" },
     { datum: "2022-12-01", kurs: "2.76" },
     { datum: "2023-03-01", kurs: "0.82" },
-    { datum: "2023-06-01", kurs: "0.82" }
+    { datum: "2023-06-01", kurs: "0.80" }
 ];
 
 async function loadAndDraw() {
@@ -121,7 +120,7 @@ function initCalculator(data) {
         const buyPrice = parseFloat(selectedOption.dataset.price) || 1;
 
         const sharesBought = amount / buyPrice;
-        const finalValue = sharesBought * END_PRICE;
+        const finalValue = sharesBought * parseFloat(fullData[fullData.length - 1].kurs);
         const percentLoss = ((finalValue - amount) / amount) * 100;
 
         const formattedFinalValue = finalValue.toFixed(2);
@@ -129,7 +128,7 @@ function initCalculator(data) {
         const formattedLoss = Math.round(percentLoss);
 
         resultValue.textContent = `${formattedFinalValue} CHF`;
-        resultText.textContent = `Du hättest rund ${formattedShares} Aktien gekauft. Bei der Übernahme waren sie noch ca. ${END_PRICE.toFixed(2)} CHF wert – das sind ${formattedLoss} %.`;
+        resultText.textContent = `Du hättest rund ${formattedShares} Aktien gekauft. Bei der Übernahme waren sie noch ca. ${(parseFloat(fullData[fullData.length - 1].kurs)).toFixed(2)} CHF wert – das sind ${formattedLoss} %.`;
     }
 
     calculate();
