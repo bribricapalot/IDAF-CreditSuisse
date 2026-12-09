@@ -128,8 +128,7 @@ function initCalculator(data) {
         const formattedLoss = Math.round(percentLoss);
 
         resultValue.textContent = `${formattedFinalValue} CHF`;
-        resultText.textContent = `Du hättest rund ${formattedShares} Aktien gekauft. Bei der Übernahme waren sie noch ca. ${(parseFloat(fullData[fullData.length - 1].kurs)).toFixed(2)} CHF wert – das sind ${formattedLoss} %.`;
-    }
+}
 
     calculate();
 
