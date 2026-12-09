@@ -127,7 +127,7 @@ function initCalculator(data) {
         const formattedShares = Math.round(sharesBought);
         const formattedLoss = Math.round(percentLoss);
 
-        resultValue.textContent = `${formattedFinalValue} CHF`;
+        resultValue.textContent = `${formattedFinalValue}`;
 }
 
     calculate();

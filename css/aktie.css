@@ -104,7 +104,8 @@ main {
 
 /* Verlustrechner */
 .calculator-section {
-    background-color: #f4f1ea;
+    background-color: #ffffff;
+    border: 1px solid var(--linie);
     padding: 32px;
     border-radius: 6px;
     margin-bottom: 40px;
@@ -167,21 +168,26 @@ main {
 .calc-result {
     flex: 1;
     min-width: 250px;
-    background-color: #fce8e8;
+    background-color: #fce8e8; /* rosa Hintergrund wieder da */
     padding: 24px;
     border-radius: 6px;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow: hidden; 
 }
 
 .calc-result h3 {
     font-size: 2.8rem;
     color: #a00000;
     margin-bottom: 8px;
+    /* wenn Zahl zu gross ist zu ... */ 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
 }
-
 .calc-result p {
     color: #333;
     font-size: .95rem;

@@ -14,7 +14,7 @@ try {
     );
 
  // Abfrage an den aktienkurs Table 
-    $stmt = $pdo->query("SELECT * FROM aktienkurs");
+    $stmt = $pdo->query("SELECT * FROM aktiendaten");
     $aktien = $stmt->fetchAll();
 
     echo json_encode([
