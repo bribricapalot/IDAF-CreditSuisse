@@ -25,7 +25,7 @@ const begriffe = {
   "Finanzkrise": "Weltweite Krise ab 2007, ausgelöst durch faule Immobilienkredite in den USA. Viele Banken mussten vom Staat gerettet werden.",
   "Investoren": "Personen oder Firmen, die Geld in ein Unternehmen stecken, um später Gewinn zu machen.",
   "Greensill": "Britische Finanzfirma, die 2021 pleiteging. Kunden der Credit Suisse hatten Milliarden in ihre Fonds investiert.",
-  "Archegos": "US-Investmentfirma, die im März 2021 zusammenbrach. Die Credit Suisse verlor dabei über 5 Milliarden Dollar.",
+  "Archegos": "US-Investmentfirma, die im März 2021 zusammenbrach. Die Credit Suisse verlor dabei über 5 Milliarden Franken.",
   "Bank Run": "Viele Kunden wollen gleichzeitig ihr Geld abheben, weil sie Angst haben, dass die Bank pleitegeht.",
   "Nationalbank": "Die Schweizerische Nationalbank (SNB) ist die Zentralbank der Schweiz. Sie gibt den Franken heraus und kann Banken in Notlagen Geld leihen.",
   "Finanzmarktaufsicht": "Die FINMA überwacht die Banken und Versicherungen in der Schweiz.",

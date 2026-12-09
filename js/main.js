@@ -39,7 +39,7 @@ const events = [
   {
     year: "2007", time: "2007", short: "Höhepunkt", phase: "up",
     title: "Der Höhepunkt",
-    text: "2007 erreicht die Credit Suisse ihren Höhepunkt: Die Aktie klettert auf einen Rekordkurs von rund 96 Franken und der Konzern verdient Milliarden, vor allem mit dem Investmentbanking.",
+    text: "2007 erreicht die Credit Suisse ihren Höhepunkt: Die Aktie klettert auf einen Rekordkurs von rund 92 Franken und der Konzern verdient Milliarden, vor allem mit dem Investmentbanking.",
     image: "./img/boerse.jpg", imageCaption: "Die New York Stock Exchange (NYSE)", link: "./pages/aktie.html#k-2007"
   },
   {
