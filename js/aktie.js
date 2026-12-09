@@ -87,7 +87,6 @@ function initCalculator(data) {
     const select = document.getElementById('buyDate');
     const inputAmount = document.getElementById('investAmount');
     const resultValue = document.getElementById('resultValue');
-    const resultText = document.getElementById('resultText');
 
     select.innerHTML = "";
 
