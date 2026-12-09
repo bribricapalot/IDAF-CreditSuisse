@@ -14,7 +14,7 @@ const seiten = [
   { titel: "Aufstieg",    link: "pages/aufstieg.html" },
   { titel: "Skandale",    link: "pages/skandale.html" },
   { titel: "Untergang",   link: "pages/untergang.html" },
-  { titel: "Die Aktie",   link: "pages/aktie.html" },
+  { titel: "Wirtschaft der CS",   link: "pages/aktie.html" },
   { titel: "Die Gruppe",  link: "pages/team.html" },
   { titel: "Quellen",     link: "pages/quellen.html", trenner: true },
   { titel: "Impressum",   link: "pages/impressum.html" },
